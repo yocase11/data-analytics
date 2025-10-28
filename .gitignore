@@ -3,5 +3,4 @@ __pycache__/
 env/
 venv/
 data/processed/*.csv
-models/
 .vscode/
