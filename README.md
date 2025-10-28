@@ -1,3 +1,127 @@
+# AI-Driven Agricultural Market Forecasting & Middlemen Impact Analysis
+
+A compact end-to-end demo for synthetic agricultural market forecasting, model training and a Streamlit dashboard to explore data and simulate the impact of cutting out middlemen.
+
+## Run from GitHub (quick steps)
+
+Follow these steps after cloning the repository to get the backend, frontend and dashboard running on a Windows machine (PowerShell). These are copy-paste ready commands.
+
+1) Clone the repository
+
+```powershell
+git clone https://github.com/yocase11/data-analytics.git
+cd data-analytics
+```
+
+2) Install Git LFS (required to fetch pretrained model binaries)
+
+If you see pointer files inside `models/` instead of real `.joblib` files, install Git LFS and pull the objects:
+
+```powershell
+# Download and install Git LFS for Windows: https://git-lfs.github.com/ (one-time per machine)
+git lfs install
+git lfs pull
+```
+
+3) Create & activate a Python virtual environment
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+4) Install Python dependencies
+
+```powershell
+# Full environment (recommended for faculty/demo)
+pip install -r requirements.txt
+```
+
+5) Run the backend (FastAPI)
+
+Option A — helper script (recommended):
+
+```powershell
+./run_backend_dev.ps1
+```
+
+Option B — run uvicorn directly:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+uvicorn src.api_server:app --reload --port 8000
+```
+
+Open the API at http://127.0.0.1:8000 and the interactive docs at http://127.0.0.1:8000/docs
+
+6) Run the frontend (React)
+
+```powershell
+cd frontend
+npm install
+npm start
+```
+
+Open the frontend at http://localhost:3000 (it calls the backend by default).
+
+7) Run the Streamlit dashboard (optional)
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+streamlit run src/dashboard_streamlit.py
+```
+
+8) Run tests
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pytest -q
+```
+
+## Models & data
+
+- Processed data lives under `data/processed`. To regenerate synthetic data:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m src.synthetic_data --out_dir data/processed --days 365
+```
+
+- Pretrained model artifacts are stored in `models/` and tracked using Git LFS in this repository. If you cloned the repo and see small pointer files (text starting with `version https://git-lfs.github.com/spec`), run:
+
+```powershell
+# after installing Git LFS
+git lfs pull
+```
+
+Alternative (if you don't want to use Git LFS): I can add a `scripts/download_models.ps1` that downloads models from a cloud location (S3/Drive) into `models/` and verifies checksums. Tell me if you want that.
+
+## Troubleshooting & notes
+
+- If the frontend can't reach the backend, check CORS settings and verify the backend is running on port 8000.
+- If `pip install -r requirements.txt` fails on TensorFlow or XGBoost, try installing those packages separately or use a machine with the appropriate platform support.
+- If tests fail, run `pytest -q` to see failing traces and paste them here for help.
+
+## Reproducibility
+
+- `requirements.txt` lists required packages; for exact reproducibility consider creating a `pip freeze > requirements-freeze.txt` or using a `conda` environment file.
+
+## Files of interest
+
+- `src/` — backend, training scripts, model wrappers and the Streamlit dashboard.
+- `frontend/` — React app (start with `npm install` then `npm start`).
+- `data/processed/` — generated datasets used by the dashboard.
+- `models/` — pretrained model artifacts (`*.joblib`) tracked via Git LFS.
+
+If you'd like, I can also:
+- Add a short note at the top of this README reminding users to install Git LFS before cloning (I can add this now).
+- Add `scripts/download_models.ps1` to allow non-LFS downloads from a cloud bucket.
+- Add a CI job to run tests on push.
+
+---
+
+Full project documentation and extended usage examples are lower in this file (examples for training, ingestion from Kaggle, R visualizations, and developer notes). If you want a separate `RUNNING.md` or a condensed one-page quickstart for faculty, I can add that too.
+
 # For faculty — quick guide
 This section gives a short, focused checklist and copy-paste commands so faculty can run and review the project end-to-end.
 Quick checklist
